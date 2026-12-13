@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       transmission_version:
-        description: 'Transmission 版本号（例如：4.1.1）'
+        description: 'Transmission 版本号（例如：4.1.5）'
         required: true
-        default: '4.1.1'
+        default: '4.1.5'
 
 jobs:
   build-transmission-daemon:
@@ -19,17 +19,17 @@ jobs:
     uses: ./.github/workflows/build_transmission-daemon_base_workflow.yml
     with:
       arch: ${{ matrix.arch }}
-      transmission_version: ${{ github.event.inputs.transmission_version || '4.1.1' }}
+      transmission_version: ${{ github.event.inputs.transmission_version || '4.1.5' }}
 
   release-transmission-daemon:
     runs-on: ubuntu-latest
     needs: [build-transmission-daemon]
     env:
-      TRANSMISSION_VERSION: ${{ github.event.inputs.transmission_version || '4.1.1' }}
-      RELEASE_NAME: transmission-static-${{ github.event.inputs.transmission_version || '4.1.1' }}
+      TRANSMISSION_VERSION: ${{ github.event.inputs.transmission_version || '4.1.5' }}
+      RELEASE_NAME: transmission-static-${{ github.event.inputs.transmission_version || '4.1.5' }}
 
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v7.0.1
 
       # 下载所有架构的构建产物
       - name: Download all artifacts
@@ -38,7 +38,7 @@ jobs:
       # 创建统一的 Release（只创建一次）
       - name: Create unified release
         run: |
-          # 设置最终 Release 名称：transmission-static-4.1.1
+          # 设置最终 Release 名称
           export RELEASE_TAG="transmission-static-${{ env.TRANSMISSION_VERSION }}"
           
           echo "创建统一 Release: $RELEASE_TAG"

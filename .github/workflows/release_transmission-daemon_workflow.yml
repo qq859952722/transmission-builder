@@ -13,6 +13,7 @@ jobs:
     uses: ./.github/workflows/build_transmission-daemon_base_workflow.yml
     with:
       arch: ${{ matrix.arch }}
+      transmission_version: '4.1.5'
 
   release-transmission-daemon:
     runs-on: ubuntu-latest
@@ -21,10 +22,10 @@ jobs:
       matrix:
         arch: [amd64, arm64]
     env:
-      TRANSMISSION_VERSION: 4.0.5
+      TRANSMISSION_VERSION: 4.1.5
     steps:
       # Checkout the repository, this is needed for 'gh' to work
-      - uses: actions/checkout@v4.1.6
+      - uses: actions/checkout@v7.0.1
 
       - name: Download transmission-daemon release files
         uses: actions/download-artifact@v4.1.7

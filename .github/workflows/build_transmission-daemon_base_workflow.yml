@@ -12,7 +12,7 @@ on:
 
 jobs:
   build-transmission-daemon:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     env:
       working-directory: ./transmission-daemon
       TRANSMISSION_VERSION: ${{ inputs.transmission_version }}  # 使用传入的版本号
@@ -21,12 +21,12 @@ jobs:
         working-directory: ${{ env.working-directory }}
 
     steps:
-      - uses: actions/checkout@v4.1.6
+      - uses: actions/checkout@v7.0.1
 
       - name: Install buildah
         run: |
           sudo apt-get update
-          sudo apt-get install -y buildah qemu-user-static
+          sudo apt-get install -y buildah
 
       - name: Build the transmission-daemon
         run: |
@@ -47,7 +47,7 @@ jobs:
           /bin/tar clJf transmission-daemon-${{ env.TRANSMISSION_VERSION }}-${{ inputs.arch }}.tar.xz out/*
 
       - name: Upload the transmission-daemon tarball
-        uses: actions/upload-artifact@v4.3.3
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: transmission-daemon-${{ env.TRANSMISSION_VERSION }}-${{ inputs.arch }}.tar.xz
           path: ${{ env.working-directory }}/transmission-daemon-${{ env.TRANSMISSION_VERSION }}-${{ inputs.arch }}.tar.xz
